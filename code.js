@@ -1,52 +1,21 @@
+import { MemoryButton } from "./memoryButton.js";
 import { Toolbox } from "./Toolbox.js";
 
-    x = 50;
-    y = 50;
-    width = 50;
-    height = 50;
-    canvas;
-    pencil;
-
-
-    function gameLoop() {
-
-    
-
-constructor(canvas, pencil); {
-        this.canvas = canvas;
-        this.pencil = pencil;
-    }
-
-    draw(); {
-          //top pipe
-          this.pencil.fillStyle = 'black'; 
-          this.pencil.fillRect(
-              this.x, 
-              this.y, 
-              this.width, 
-              this.height
-        ); 
-      };
-
-
-    }
-
 let canvas = document.getElementById("myCanvas");
-let pencil = canvas.getContext("2d");
+let pencil = canvas.getContext("2d"); // This gives you the drawing context, like a pencil
 let toolbox = new Toolbox();
 
-let myLetters = ["a", "b", "c"];
+let color1 = toolbox.getRandomColor();
+let card1a = new MemoryButton(canvas, pencil, 50, 50, color1);
+let card1b = new MemoryButton(canvas, pencil, 200, 50, color1);
 
-console.log(Toolbox)
 
-let counts = [0,0,0];
-for(let i = 0; i < 100; i ++){
-    let randomIndex = this.getRandomIndex(myLetters);
-    counts[randomIndex] += 1;
-console.log(Toolbox.getRandomItem(myLetters));
+
+function gameLoop() {
+
+    pencil.clearRect(0,0, canvas.width, canvas.height);
+    card1a.draw();
+    card1b.draw();
 }
 
-
-let shuffled = toolbox.shuffleArray(myLetters)
-console.log(shuffled)
-
+setInterval(gameLoop, 50);
