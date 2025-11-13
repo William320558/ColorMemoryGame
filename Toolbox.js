@@ -15,8 +15,8 @@ export class Toolbox {
 
 
 // Gets a random item from an array.
- getRandomItem() {
-    let randomIndex = getRandomIndex(array);
+ getRandomItem(array) {
+    let randomIndex =this.getRandomIndex(array);
     return array[randomIndex];
 }
 
